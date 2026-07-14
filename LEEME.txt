@@ -1,0 +1,28 @@
+PATO FINANZAS IA — PWA
+
+CONTENIDO
+- index.html
+- manifest.webmanifest
+- service-worker.js
+- icons/
+
+IMPORTANTE
+Una PWA no puede instalarse correctamente abriendo index.html directamente desde
+la carpeta Descargas. Debe publicarse mediante HTTPS.
+
+FORMA SIMPLE DE PUBLICAR
+1. Subí el contenido de esta carpeta a GitHub Pages, Netlify, Cloudflare Pages
+   o cualquier alojamiento HTTPS.
+2. Abrí esa dirección desde Chrome en el Redmi.
+3. Tocá los tres puntos.
+4. Elegí “Instalar aplicación” o “Agregar a pantalla principal”.
+
+Una vez instalada:
+- Se abre sin la barra del navegador.
+- Tiene ícono propio.
+- Funciona sin conexión después de la primera apertura.
+- Conserva los datos en el almacenamiento local del navegador.
+
+ADVERTENCIA
+No borres los datos de Chrome ni limpies el almacenamiento del sitio sin hacer
+antes una copia de seguridad desde la aplicación.

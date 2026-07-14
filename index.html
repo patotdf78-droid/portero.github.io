@@ -1,62 +1,289 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portero SmartPorter</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: 100vh;
-      background: #f4f4f4;
-      margin: 0;
-    }
-    h1 {
-      color: #333;
-      margin-bottom: 20px;
-    }
-    .btn {
-      width: 220px;
-      padding: 15px;
-      margin: 8px;
-      font-size: 18px;
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
-      background-color: #009688;
-      color: white;
-      transition: background 0.3s;
-    }
-    .btn:hover {
-      background-color: #00796b;
-    }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finanzas Personal Plus</title>
+<style>
+:root{
+  --app-bg:#f4f5f7;
+  --app-card:#ffffff;
+  --app-text:#111111;
+  --app-muted:#777777;
+  --app-soft:#f0f1f3;
+  --app-line:#eeeeee;
+  --app-button:#111111;
+  --app-button-text:#ffffff;
+}
+body.dark{
+  --app-bg:#111315;
+  --app-card:#1b1e21;
+  --app-text:#f3f4f6;
+  --app-muted:#a6abb3;
+  --app-soft:#25292e;
+  --app-line:#30343a;
+  --app-button:#f3f4f6;
+  --app-button-text:#111315;
+}
+
+*{box-sizing:border-box}body{margin:0;background:#f4f5f7;font-family:Segoe UI,Arial,sans-serif;color:#111}
+.app{max-width:470px;margin:auto;padding:20px 20px 115px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card{background:#fff;border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 8px 24px #0001}
+.small{color:#777;font-size:13px}.balance{font-size:36px;font-weight:800;margin:8px 0}.row{display:flex;gap:12px}
+.box{flex:1;background:#f7f8fa;border-radius:16px;padding:14px}.box b{display:block;margin-top:6px}
+input,select,textarea{width:100%;padding:13px;border:0;background:#f0f1f3;border-radius:13px;margin:6px 0 11px;font-size:15px}
+button{width:100%;padding:13px;border:0;border-radius:14px;background:#111;color:#fff;font-size:15px}
+.secondary{background:#eceef1;color:#222}.item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #eee}
+.item:last-child{border:0}.right{text-align:right}.plus{color:#169b62}.minus{color:#d33}.warn{color:#d97706}.dangerText{color:#b91c1c}
+.mini{width:auto;padding:6px 9px;background:#eef0f2;color:#333;font-size:12px;margin-top:5px}.danger{color:#b91c1c;background:#fff0f0}
+.page{display:none}.page.on{display:block}.hidden{display:none!important}
+.nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:4px;background:#fff;padding:7px;border-radius:28px;box-shadow:0 8px 30px #0002;z-index:20}
+.nav button{width:auto;background:#fff;color:#666;padding:11px 10px;font-size:11px}.nav .on{background:#111;color:#fff}
+.progress{height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden}.progress span{display:block;height:100%;background:#111}
+.fab{position:fixed;right:24px;bottom:86px;width:54px;height:54px;border-radius:50%;font-size:25px;z-index:21}
+.tag{display:inline-block;border-radius:999px;padding:4px 8px;font-size:11px;margin-top:4px;background:#eef2ff;color:#3730a3}
+.status-ok{background:#ecfdf5;color:#166534}.status-warn{background:#fffbeb;color:#92400e}.status-bad{background:#fef2f2;color:#991b1b}
+.preview{max-width:100%;border-radius:14px;margin-top:8px}.section{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+body{background:var(--app-bg)!important;color:var(--app-text)!important;transition:.25s}
+.card{background:var(--app-card)!important}
+.small{color:var(--app-muted)!important}
+input,select,textarea{background:var(--app-soft)!important;color:var(--app-text)!important}
+.item{border-bottom-color:var(--app-line)!important}
+button{background:var(--app-button)!important;color:var(--app-button-text)!important}
+.secondary,.mini{background:var(--app-soft)!important;color:var(--app-text)!important}
+.nav{background:var(--app-card)!important}
+.nav button{background:var(--app-card)!important;color:var(--app-muted)!important}
+.nav .on{background:var(--app-button)!important;color:var(--app-button-text)!important}
+.theme-toggle{
+  width:auto!important;
+  padding:10px 12px!important;
+  border-radius:12px!important;
+  font-size:14px!important;
+}
+.app-footer{
+  text-align:center;
+  color:var(--app-muted);
+  font-size:11px;
+  opacity:.65;
+  margin:28px 0 8px;
+}
+
+</style>
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#111111">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pato Finanzas IA">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
 </head>
 <body>
-  <h1>Seleccione Departamento</h1>
-  <button class="btn" onclick="avisar(1)">Depto 1</button>
-  <button class="btn" onclick="avisar(2)">Depto 2</button>
-  <button class="btn" onclick="avisar(3)">Depto 3</button>
-  <button class="btn" onclick="avisar(4)">Depto 4</button>
-  <button class="btn" onclick="avisar(5)">Depto 5</button>
-  <button class="btn" onclick="avisar(6)">Depto 6</button>
-  <button class="btn" onclick="avisar(7)">Depto 7</button>
+<div class="app">
+<div class="top"><h2>Finanzas</h2><div style="display:flex;gap:8px;align-items:center"><input type="month" id="mes" style="width:145px;margin:0"><button class="theme-toggle" onclick="toggleDark()" aria-label="Cambiar modo oscuro">🌙</button></div></div>
 
-  <script>
-    async function avisar(num) {
-      // ⚠️ Cambiá esta URL por la de tu servidor (ej: el backend que manda notificación a la app)
-      const url = `https://TUSERVIDOR.com/notify?dept=${num}`;
-      try {
-        await fetch(url);
-        alert(`Se notificó al Depto ${num}`);
-      } catch (e) {
-        alert('Error al enviar la notificación');
-      }
+<section id="inicio" class="page on">
+<div class="card"><div class="small">Disponible</div><div class="balance" id="saldo">$ 0</div>
+<div class="row"><div class="box small">Ingresos<b id="ing">$ 0</b></div><div class="box small">Gastos<b id="gas">$ 0</b></div></div></div>
+<div class="card"><div class="section"><b>Próximos vencimientos</b><span class="small" id="cantVenc"></span></div><div id="proximos"></div></div>
+<div class="card"><div class="section"><b>Comparación mensual</b></div><div id="comparacion"></div></div>
+<div class="card"><b>Presupuesto</b><div class="progress" style="margin-top:12px"><span id="barra" style="width:0%"></span></div><div class="small" id="presDetalle" style="margin-top:8px"></div></div>
+</section>
+
+<section id="movimientos" class="page">
+<div class="card"><h2>Movimientos</h2><input id="buscar" placeholder="Buscar..." oninput="pintar()"><div id="lista"></div></div>
+</section>
+
+<section id="tarjetas" class="page">
+<div class="card"><h2>Tarjetas</h2><div id="listaTarjetas"></div></div>
+<div class="card"><h3>Agregar tarjeta</h3><input id="tNombre" placeholder="Nombre"><input id="tLimite" type="number" placeholder="Límite"><input id="tCierre" type="number" min="1" max="31" placeholder="Día de cierre"><input id="tVence" type="number" min="1" max="31" placeholder="Día de vencimiento"><button onclick="agregarTarjeta()">Guardar tarjeta</button></div>
+</section>
+
+<section id="presupuesto" class="page">
+<div class="card"><h2>Presupuesto mensual</h2><input id="presMonto" type="number" placeholder="Monto máximo"><button onclick="guardarPresupuesto()">Guardar</button></div>
+<div class="card"><h3>Gastos por categoría</h3><div id="categorias"></div></div>
+</section>
+
+<section id="proyectos" class="page">
+<div class="card"><h2>Proyectos</h2><div id="listaProyectos"></div></div>
+<div class="card"><h3>Nuevo proyecto</h3><input id="pNombre" placeholder="Nombre"><input id="pObjetivo" type="number" placeholder="Objetivo"><input id="pAhorrado" type="number" placeholder="Ahorrado"><button onclick="agregarProyecto()">Guardar proyecto</button></div>
+</section>
+
+
+<section id="patoia" class="page">
+<div class="card">
+  <h2>Pato IA</h2>
+  <p class="small">Tu asistente financiero personal. Analiza los datos guardados en este dispositivo.</p>
+  <div id="patoRespuesta" class="box" style="line-height:1.5">Tocá “Analizar mi mes” para recibir un resumen.</div>
+  <button style="margin-top:12px" onclick="analizarConPato()">Analizar mi mes</button>
+</div>
+<div class="card">
+  <h3>Preguntarle a Pato</h3>
+  <select id="preguntaPato">
+    <option value="ahorro">¿En qué puedo ahorrar?</option>
+    <option value="categoria">¿Dónde gasté más?</option>
+    <option value="tarjeta">¿Cómo están mis cuotas?</option>
+    <option value="presupuesto">¿Cómo voy con el presupuesto?</option>
+  </select>
+  <button onclick="preguntarAPato()">Consultar</button>
+</div>
+</section>
+
+<section id="ajustes" class="page">
+<div class="card"><h2>Copia de seguridad</h2>
+<button onclick="exportarBackup()">Descargar copia</button>
+<label class="small" style="display:block;margin-top:14px">Restaurar copia</label>
+<input id="importarArchivo" type="file" accept=".json" onchange="importarBackup(event)">
+</div>
+<div class="card"><h3>Recordatorios</h3><p class="small">Podés activar avisos del navegador para vencimientos próximos.</p><button onclick="activarNotificaciones()">Activar notificaciones</button></div>
+</section>
+
+<section id="agregar" class="page">
+<div class="card"><h2 id="tituloForm">Nuevo movimiento</h2>
+<select id="tipo"><option value="out">Gasto</option><option value="in">Ingreso</option></select>
+<select id="forma"><option value="normal">Efectivo / Débito</option><option value="credit">Tarjeta de crédito</option></select>
+<input id="desc" placeholder="Descripción">
+<select id="categoria"><option>Supermercado</option><option>Tarjeta</option><option>Servicios</option><option>Salud</option><option>Transporte</option><option>Comidas</option><option>Alquiler</option><option>Sueldo</option><option>Suscripciones</option><option>Créditos</option><option>Otros</option></select>
+<input id="monto" type="number" placeholder="Monto total">
+<input id="fecha" type="date">
+<input id="vencimiento" type="date">
+<div id="credito" class="hidden"><select id="tarjetaCompra"></select><input id="cantCuotas" type="number" min="1" value="1"><input id="primeraCuota" type="month"><div class="box small">Valor por cuota<b id="valorCuota">$ 0</b></div></div>
+<label class="small">Comprobante o ticket</label><input id="comprobante" type="file" accept="image/*" capture="environment"><img id="preview" class="preview hidden">
+<button id="guardarBtn" onclick="guardarMovimiento()">Guardar gasto</button><button id="cancelarBtn" class="secondary hidden" onclick="cancelar()">Cancelar</button>
+</div></section>
+<div class="app-footer">Diseñado por Sergio Cantero</div>
+</div>
+
+<button class="fab" onclick="abrirAgregar()">+</button>
+<div class="nav">
+<button class="on" onclick="tab('inicio',this)">Inicio</button>
+<button onclick="tab('movimientos',this)">Mov.</button>
+<button onclick="tab('tarjetas',this)">Tarjetas</button>
+<button onclick="tab('presupuesto',this)">Presup.</button>
+<button onclick="tab('proyectos',this)">Proyectos</button>
+<button onclick="tab('patoia',this)">Pato IA</button><button onclick="tab('ajustes',this)">Más</button>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let mov=JSON.parse(localStorage.fpp_mov||"[]"),tar=JSON.parse(localStorage.fpp_tar||"[]"),proy=JSON.parse(localStorage.fpp_proy||"[]"),pres=JSON.parse(localStorage.fpp_pres||"{}"),edit=null,imagenActual="";
+$("mes").value=localStorage.fpp_mes||new Date().toISOString().slice(0,7);$("primeraCuota").value=$("mes").value;$("fecha").value=new Date().toISOString().slice(0,10);
+function money(v){return "$ "+Number(v||0).toLocaleString("es-AR",{maximumFractionDigits:2})}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+function addMonth(ym,n){let [y,m]=ym.split("-").map(Number),d=new Date(y,m-1+n,1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
+function save(){localStorage.fpp_mov=JSON.stringify(mov);localStorage.fpp_tar=JSON.stringify(tar);localStorage.fpp_proy=JSON.stringify(proy);localStorage.fpp_pres=JSON.stringify(pres)}
+function mesMov(){return mov.filter(x=>x.mes===$("mes").value)}
+function estadoVenc(x){if(!x.venc)return "";let hoy=new Date().toISOString().slice(0,10),d=Math.ceil((new Date(x.venc)-new Date(hoy))/86400000);if(d<0)return '<span class="tag status-bad">Vencido</span>';if(d<=3)return '<span class="tag status-warn">Vence pronto</span>';return '<span class="tag status-ok">Pendiente</span>'}
+function render(arr){return arr.length?arr.map(x=>{let i=mov.findIndex(m=>m.id===x.id);return `<div class="item"><div><b>${esc(x.n)}</b><div class="small">${esc(x.c)}${x.fecha?" · "+x.fecha:""}</div>${x.grupo?`<div class="small">${esc(x.card)} · ${x.num}/${x.total}</div>`:""}${estadoVenc(x)}${x.img?'<div class="tag">Con comprobante</div>':""}</div><div class="right"><div class="${x.t==="in"?"plus":"minus"}">${x.t==="in"?"+":"-"} ${money(x.m)}</div><button class="mini" onclick="editar(${i})">Editar</button> <button class="mini danger" onclick="borrar(${i})">Borrar</button>${x.img?` <button class="mini" onclick="verImagen(${i})">Ver</button>`:""}</div></div>`}).join(""):'<p class="small">Sin movimientos</p>'}
+function pintar(){
+ let a=mesMov(),ins=a.filter(x=>x.t==="in"),outs=a.filter(x=>x.t==="out"),ti=ins.reduce((s,x)=>s+x.m,0),tg=outs.reduce((s,x)=>s+x.m,0);
+ $("ing").textContent=money(ti);$("gas").textContent=money(tg);$("saldo").textContent=money(ti-tg);
+ let q=($("buscar").value||"").toLowerCase();$("lista").innerHTML=render(a.filter(x=>(x.n+" "+x.c).toLowerCase().includes(q)));
+ let p=Number(pres[$("mes").value]||0),pct=p?Math.min(100,Math.round(tg/p*100)):0;$("barra").style.width=pct+"%";$("presDetalle").textContent=p?`${money(tg)} gastados · ${money(Math.max(p-tg,0))} disponibles`:"Sin presupuesto definido";$("presMonto").value=p||"";
+ let venc=a.filter(x=>x.t==="out"&&x.venc).sort((x,y)=>x.venc.localeCompare(y.venc)).slice(0,3);$("proximos").innerHTML=render(venc);$("cantVenc").textContent=venc.length?`${venc.length} próximos`:"";
+ let ant=addMonth($("mes").value,-1),gAnt=mov.filter(x=>x.mes===ant&&x.t==="out").reduce((s,x)=>s+x.m,0),dif=gAnt?Math.round((tg-gAnt)/gAnt*100):0;
+ $("comparacion").innerHTML=gAnt?`<div class="item"><span>Mes anterior</span><b>${money(gAnt)}</b></div><div class="item"><span>Variación</span><b class="${dif>0?"minus":"plus"}">${dif>0?"+":""}${dif}%</b></div>`:'<p class="small">Todavía no hay datos del mes anterior.</p>';
+ let mapa={};outs.forEach(x=>mapa[x.c]=(mapa[x.c]||0)+x.m);$("categorias").innerHTML=Object.entries(mapa).map(([c,v])=>`<div class="item"><span>${esc(c)}</span><b>${money(v)}</b></div>`).join("")||'<p class="small">Sin gastos</p>';
+ $("tarjetaCompra").innerHTML=tar.length?tar.map(t=>`<option>${esc(t.nombre)}</option>`).join(""):'<option>Tarjeta</option>';
+ $("listaTarjetas").innerHTML=tar.length?tar.map((t,i)=>{let deuda=mov.filter(x=>x.grupo&&x.card===t.nombre&&x.mes>=$("mes").value).reduce((s,x)=>s+x.m,0),usado=t.limite?Math.min(100,Math.round(deuda/t.limite*100)):0;return `<div style="margin-bottom:18px"><div class="item"><div><b>${esc(t.nombre)}</b><div class="small">Cierre ${t.cierre||"-"} · Vence ${t.vence||"-"}</div></div><div class="right"><b>${money(Math.max(t.limite-deuda,0))}</b><div class="small">Disponible</div></div></div><div class="progress"><span style="width:${usado}%"></span></div><button class="mini danger" onclick="borrarTarjeta(${i})">Borrar</button></div>`}).join(""):'<p class="small">Sin tarjetas</p>';
+ $("listaProyectos").innerHTML=proy.length?proy.map((p,i)=>{let pc=p.obj?Math.min(100,Math.round(p.aho/p.obj*100)):0;return `<div style="margin-bottom:18px"><b>${esc(p.nom)}</b><span class="small" style="float:right">${pc}%</span><div class="progress" style="margin:8px 0"><span style="width:${pc}%"></span></div><div class="small">${money(p.aho)} de ${money(p.obj)}</div><button class="mini danger" onclick="borrarProyecto(${i})">Borrar</button></div>`}).join(""):'<p class="small">Sin proyectos</p>';
+}
+function guardarMovimiento(){
+ let t=$("tipo").value,f=$("forma").value,n=$("desc").value.trim(),c=$("categoria").value,m=Number($("monto").value),fecha=$("fecha").value,venc=$("vencimiento").value;
+ if(!n||m<=0)return alert("Completá descripción y monto.");
+ if(f==="credit"&&t==="out"&&edit===null){let q=Math.max(1,Number($("cantCuotas").value)||1),prim=$("primeraCuota").value||$("mes").value,card=$("tarjetaCompra").value||"Tarjeta",g="g"+Date.now(),base=Math.floor((m/q)*100)/100,dif=Math.round((m-base*q)*100)/100;for(let i=0;i<q;i++)mov.push({id:g+i,t:"out",n:`${n} ${i+1}/${q}`,c:"Tarjeta",m:i===q-1?Math.round((base+dif)*100)/100:base,mes:addMonth(prim,i),grupo:g,card,num:i+1,total:q,fecha,venc:i===0?venc:"",img:i===0?imagenActual:""})}
+ else{let x={id:edit===null?String(Date.now()+Math.random()):mov[edit].id,t,n,c,m,mes:$("mes").value,fecha,venc,img:imagenActual};edit===null?mov.push(x):mov[edit]=x}
+ save();cancelar();pintar();tab("inicio",document.querySelector(".nav button"));
+}
+function editar(i){let x=mov[i];edit=i;$("tipo").value=x.t;$("forma").value="normal";$("desc").value=x.n;$("categoria").value=x.c;$("monto").value=x.m;$("fecha").value=x.fecha||"";$("vencimiento").value=x.venc||"";imagenActual=x.img||"";$("preview").src=imagenActual;$("preview").classList.toggle("hidden",!imagenActual);$("tituloForm").textContent="Editar movimiento";$("guardarBtn").textContent="Guardar cambios";$("cancelarBtn").classList.remove("hidden");actualizarForma();mostrar("agregar")}
+function borrar(i){let x=mov[i];if(x.grupo){if(confirm("¿Borrar toda la compra y sus cuotas?"))mov=mov.filter(m=>m.grupo!==x.grupo)}else if(confirm("¿Borrar movimiento?"))mov.splice(i,1);save();pintar()}
+function cancelar(){edit=null;imagenActual="";$("tipo").value="out";$("forma").value="normal";$("desc").value="";$("categoria").value="Supermercado";$("monto").value="";$("cantCuotas").value=1;$("primeraCuota").value=$("mes").value;$("fecha").value=new Date().toISOString().slice(0,10);$("vencimiento").value="";$("preview").classList.add("hidden");$("tituloForm").textContent="Nuevo movimiento";$("guardarBtn").textContent="Guardar gasto";$("cancelarBtn").classList.add("hidden");actualizarForma();cuota()}
+function abrirAgregar(){cancelar();mostrar("agregar")}
+function verImagen(i){let w=window.open();w.document.write(`<img src="${mov[i].img}" style="max-width:100%">`)}
+function agregarTarjeta(){let nombre=$("tNombre").value.trim();if(!nombre)return alert("Ingresá un nombre.");tar.push({nombre,limite:Number($("tLimite").value)||0,cierre:$("tCierre").value,vence:$("tVence").value});save();$("tNombre").value=$("tLimite").value=$("tCierre").value=$("tVence").value="";pintar()}
+function borrarTarjeta(i){if(confirm("¿Borrar tarjeta?")){tar.splice(i,1);save();pintar()}}
+function guardarPresupuesto(){pres[$("mes").value]=Number($("presMonto").value)||0;save();pintar()}
+function agregarProyecto(){let nom=$("pNombre").value.trim(),obj=Number($("pObjetivo").value),aho=Number($("pAhorrado").value)||0;if(!nom||obj<=0)return alert("Completá nombre y objetivo.");proy.push({nom,obj,aho});save();$("pNombre").value=$("pObjetivo").value=$("pAhorrado").value="";pintar()}
+function borrarProyecto(i){if(confirm("¿Borrar proyecto?")){proy.splice(i,1);save();pintar()}}
+function actualizarForma(){let ok=$("forma").value==="credit"&&$("tipo").value==="out";$("credito").classList.toggle("hidden",!ok);if(ok)$("categoria").value="Tarjeta"}
+function cuota(){let m=Number($("monto").value)||0,q=Math.max(1,Number($("cantCuotas").value)||1);$("valorCuota").textContent=money(m/q)}
+function mostrar(id){document.querySelectorAll(".page").forEach(x=>x.classList.remove("on"));$(id).classList.add("on")}
+function tab(id,b){mostrar(id);document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on")}
+
+function datosPato(){
+  const actual=mesMov();
+  const ingresos=actual.filter(x=>x.t==="in").reduce((s,x)=>s+x.m,0);
+  const gastos=actual.filter(x=>x.t==="out").reduce((s,x)=>s+x.m,0);
+  const cuotas=actual.filter(x=>x.grupo).reduce((s,x)=>s+x.m,0);
+  const deuda=mov.filter(x=>x.grupo&&x.mes>=$("mes").value).reduce((s,x)=>s+x.m,0);
+  const categorias={};
+  actual.filter(x=>x.t==="out").forEach(x=>categorias[x.c]=(categorias[x.c]||0)+x.m);
+  const mayor=Object.entries(categorias).sort((a,b)=>b[1]-a[1])[0]||["Sin datos",0];
+  const presupuesto=Number(pres[$("mes").value]||0);
+  return {ingresos,gastos,cuotas,deuda,mayor,presupuesto};
+}
+function analizarConPato(){
+  const d=datosPato();
+  let texto=`Hola, soy Pato IA. Este mes registraste ${money(d.ingresos)} de ingresos y ${money(d.gastos)} de gastos. `;
+  if(!d.gastos){
+    texto+="Todavía no hay suficientes gastos cargados para analizar.";
+  }else{
+    const ahorro=d.ingresos-d.gastos;
+    texto+=ahorro>=0?`Tu saldo actual es positivo en ${money(ahorro)}. `:`Estás gastando ${money(Math.abs(ahorro))} más de lo que ingresó. `;
+    texto+=`La categoría más alta es ${esc(d.mayor[0])}, con ${money(d.mayor[1])}. `;
+    if(d.cuotas) texto+=`Las cuotas representan ${money(d.cuotas)} este mes y tu deuda futura registrada es ${money(d.deuda)}. `;
+    if(d.presupuesto){
+      const usado=Math.round(d.gastos/d.presupuesto*100);
+      texto+=usado<=80?`Usaste el ${usado}% del presupuesto y venís bien.`:`Ya usaste el ${usado}% del presupuesto; conviene frenar gastos no esenciales.`;
+    }else texto+="Todavía no definiste un presupuesto mensual.";
+  }
+  $("patoRespuesta").innerHTML=texto;
+}
+function preguntarAPato(){
+  const d=datosPato(),q=$("preguntaPato").value;
+  let r="";
+  if(q==="ahorro"){
+    r=d.gastos?`Pato IA recomienda revisar primero ${esc(d.mayor[0])}, donde gastaste ${money(d.mayor[1])}. Una reducción del 10% liberaría aproximadamente ${money(d.mayor[1]*0.10)}.`:"Necesito que cargues algunos gastos para recomendarte un ahorro.";
+  }
+  if(q==="categoria") r=d.gastos?`Tu mayor gasto del mes está en ${esc(d.mayor[0])}: ${money(d.mayor[1])}.`:"Todavía no hay gastos cargados.";
+  if(q==="tarjeta") r=d.cuotas?`Este mes tenés ${money(d.cuotas)} en cuotas. La deuda futura registrada es ${money(d.deuda)}.`:"No aparecen cuotas de tarjeta en este mes.";
+  if(q==="presupuesto"){
+    if(!d.presupuesto) r="Primero definí un presupuesto mensual en la pestaña Presup.";
+    else{
+      const resta=d.presupuesto-d.gastos,pct=Math.round(d.gastos/d.presupuesto*100);
+      r=resta>=0?`Usaste el ${pct}% y todavía quedan ${money(resta)} disponibles.`:`Superaste el presupuesto en ${money(Math.abs(resta))}.`;
     }
-  </script>
+  }
+  $("patoRespuesta").innerHTML=r;
+}
+
+function exportarBackup(){let data=JSON.stringify({mov,tar,proy,pres},null,2),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download="finanzas-backup.json";a.click()}
+function importarBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);mov=d.mov||[];tar=d.tar||[];proy=d.proy||[];pres=d.pres||{};save();pintar();alert("Copia restaurada.")}catch{alert("Archivo inválido.")}};r.readAsText(f)}
+async function activarNotificaciones(){if(!("Notification" in window))return alert("Este navegador no admite notificaciones.");let p=await Notification.requestPermission();if(p==="granted")new Notification("Finanzas",{body:"Notificaciones activadas."})}
+$("comprobante").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{imagenActual=r.result;$("preview").src=imagenActual;$("preview").classList.remove("hidden")};r.readAsDataURL(f)}
+$("mes").onchange=()=>{localStorage.fpp_mes=$("mes").value;$("primeraCuota").value=$("mes").value;pintar()};$("forma").onchange=actualizarForma;$("tipo").onchange=()=>{actualizarForma();$("guardarBtn").textContent=$("tipo").value==="out"?"Guardar gasto":"Guardar ingreso"};$("monto").oninput=cuota;$("cantCuotas").oninput=cuota;
+
+function toggleDark(){
+  document.body.classList.toggle("dark");
+  localStorage.pato_tema = document.body.classList.contains("dark") ? "dark" : "light";
+}
+if(localStorage.pato_tema === "dark"){
+  document.body.classList.add("dark");
+}
+
+actualizarForma();pintar();
+</script>
+
+<script>
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.warn("No se pudo registrar el modo sin conexión:", error));
+  });
+}
+</script>
+
 </body>
 </html>
